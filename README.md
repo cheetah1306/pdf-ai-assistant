@@ -72,3 +72,20 @@ streamlit run app.py
 - Persistent vector store (e.g., Chroma or FAISS) to avoid re-embedding on restart
 - Support for additional file formats (DOCX, TXT, Markdown)
 - Configurable chunk size, overlap, and top-k retrieval count in the sidebar
+
+## Deploy a Public Online Version
+
+You can deploy this app publicly using **Streamlit Community Cloud**:
+
+1. Push your repository to GitHub (making sure `.streamlit/secrets.toml` is **not** committed).
+2. Go to [share.streamlit.io](https://share.streamlit.io/) and sign in with GitHub.
+3. Click **New app**, select `cheetah1306/pdf-ai-assistant`, branch `master`, and main file path `app.py`.
+4. Open **Advanced settings** → **Secrets** (or **App settings** → **Secrets** after deploying) and add your key privately:
+   ```toml
+   GEMINI_API_KEY = "YOUR_GEMINI_API_KEY"
+   ```
+5. Click **Deploy**—anyone with the app URL can now use it without your API key being exposed in GitHub.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
